@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react'
 import type { Restaurant } from '../data/restaurants'
+import { BoomArrow } from './BoomArrow'
 
 interface RestaurantCardProps {
   restaurant: Restaurant
   index: number
+  variant?: 'standard' | 'boom'
 }
 
 type CustomProperties = CSSProperties & {
@@ -11,7 +13,28 @@ type CustomProperties = CSSProperties & {
   '--reveal-delay'?: string
 }
 
-export function RestaurantCard({ restaurant, index }: RestaurantCardProps) {
+export function RestaurantCard({ restaurant, index, variant = 'standard' }: RestaurantCardProps) {
+  if (variant === 'boom') {
+    return (
+      <li className="menu-item">
+        <a
+          className="menu-link"
+          href={restaurant.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Ver carta de ${restaurant.name}; se abre en una nueva pestaña`}
+        >
+          <img className="menu-logo" src={restaurant.brandLogo} width="95" height="89" alt="" />
+          <span className="menu-name">{restaurant.menuLabel}</span>
+          <span className="menu-action" aria-hidden="true">
+            <span>Ver MENU</span>
+            <BoomArrow />
+          </span>
+        </a>
+      </li>
+    )
+  }
+
   const itemStyle: CustomProperties = {
     '--reveal-delay': `${280 + index * 110}ms`,
   }

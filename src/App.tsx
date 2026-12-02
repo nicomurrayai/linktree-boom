@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react'
 import { RestaurantCard } from './components/RestaurantCard'
 import { restaurants } from './data/restaurants'
 import { BranchLanding } from './components/BranchLanding'
+import { BranchMenu } from './components/BranchMenu'
+import { branches } from './data/branches'
 
 type RevealStyle = CSSProperties & {
   '--reveal-delay'?: string
@@ -41,6 +43,9 @@ function App() {
         return href ? [{ ...restaurant, href }] : []
       })
     : restaurants
+
+  const branch = branches.find((branch) => branch.href === path)
+  if (branch) return <BranchMenu branch={branch} restaurants={visibleRestaurants} />
 
   const count = visibleRestaurants.length
   const noun = count === 1 ? 'propuesta irresistible' : 'propuestas irresistibles'
