@@ -8,9 +8,15 @@ type RevealStyle = CSSProperties & {
 
 const COUNT_WORDS = ['Una', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis']
 
-const PALERMO_HREFS: Record<string, string> = {
-  sushiboom: 'https://www.lacartaa.com/sushiboom-palermo',
-  greenboom: 'https://www.lacartaa.com/greenboom-palermo',
+const LOCATION_HREFS: Record<string, Record<string, string>> = {
+  '/palermo': {
+    sushiboom: 'https://www.lacartaa.com/sushiboom-palermo',
+    greenboom: 'https://www.lacartaa.com/greenboom-palermo',
+  },
+  '/caballito': {
+    sushiboom: 'https://www.lacartaa.com/sushiboom-caballito',
+    greenboom: 'https://www.lacartaa.com/greenboom-caballito',
+  },
 }
 
 function countWord(n: number) {
@@ -23,11 +29,11 @@ function App() {
   }
 
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase()
-  const isPalermo = path === '/palermo'
+  const locationHrefs = LOCATION_HREFS[path]
 
-  const visibleRestaurants = isPalermo
+  const visibleRestaurants = locationHrefs
     ? restaurants.flatMap((restaurant) => {
-        const href = PALERMO_HREFS[restaurant.name.toLowerCase()]
+        const href = locationHrefs[restaurant.name.toLowerCase()]
 
         return href ? [{ ...restaurant, href }] : []
       })
