@@ -280,7 +280,7 @@ body:has(.branch-landing) {
     align-items: center;
     justify-content: center;
     width: 100%;
-    max-width: 1440px;
+    max-width: none;
     aspect-ratio: auto;
     padding: 24px;
   }
