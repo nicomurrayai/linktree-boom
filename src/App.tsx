@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { RestaurantCard } from './components/RestaurantCard'
 import { restaurants } from './data/restaurants'
+import { BranchLanding } from './components/BranchLanding'
 
 type RevealStyle = CSSProperties & {
   '--reveal-delay'?: string
@@ -29,6 +30,8 @@ function App() {
   }
 
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase()
+  if (path === '') return <BranchLanding />
+
   const locationHrefs = LOCATION_HREFS[path]
 
   const visibleRestaurants = locationHrefs

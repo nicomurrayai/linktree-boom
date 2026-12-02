@@ -1,0 +1,324 @@
+@font-face {
+  font-family: 'Boom Anton';
+  src: url('/brand/anton-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Boom Helvetica';
+  src: url('/brand/helvetica-oblique-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Boom Montserrat';
+  src: url('/brand/montserrat-bold-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+html:has(.branch-landing),
+body:has(.branch-landing) {
+  min-width: 0;
+  background: #ff531f;
+}
+
+.branch-landing {
+  --boom-orange: #ff531f;
+  --boom-blue: #07194c;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--boom-blue);
+  color-scheme: light;
+  background: var(--boom-orange);
+}
+
+.branch-poster {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100%, 900px);
+  min-height: 100svh;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
+.branch-illustrations {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.branch-illustrations img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.branch-sushi {
+  top: 10.97%;
+  left: -33.22%;
+  width: 57.37%;
+}
+
+.branch-salad {
+  top: 65.81%;
+  left: -17.49%;
+  width: 58.87%;
+}
+
+.branch-wrap {
+  top: 52.66%;
+  left: 73.06%;
+  width: 44.63%;
+}
+
+.branch-header {
+  position: absolute;
+  top: 11.625%;
+  width: 100%;
+  text-align: center;
+}
+
+.branch-welcome {
+  margin: 0;
+  color: var(--boom-blue);
+  font: 400 6.6667cqw / 1.2 'Boom Anton', sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.branch-wordmark {
+  position: relative;
+  margin-top: -0.4444cqw;
+}
+
+.branch-wordmark img {
+  display: block;
+  width: 66.6667%;
+  height: auto;
+  margin-inline: auto;
+  transform: translateX(-0.6667cqw);
+}
+
+.branch-wordmark::before,
+.branch-wordmark::after {
+  position: absolute;
+  top: 82.3%;
+  width: 8.1%;
+  height: max(1px, 0.2222cqw);
+  content: '';
+  background: var(--boom-blue);
+}
+
+.branch-wordmark::before { left: 13.78%; }
+.branch-wordmark::after { right: 13.56%; width: 7.4444%; }
+
+.branch-question {
+  position: absolute;
+  top: 31.325%;
+  width: 100%;
+  margin: 0;
+  font: italic 400 5.2222cqw / 1.04 'Boom Helvetica', Helvetica, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.branch-nav {
+  position: absolute;
+  top: 40.625%;
+  left: 49.4444%;
+  display: grid;
+  gap: 3.5556cqw;
+  width: 57.7778%;
+  transform: translateX(-50%);
+}
+
+.branch-link {
+  display: flex;
+  align-items: center;
+  gap: 1.7778cqw;
+  min-width: 0;
+  min-height: 44px;
+  height: 9.1111cqw;
+  padding-inline: 2.2222cqw;
+  color: var(--boom-blue);
+  text-decoration: none;
+  border-radius: 999px;
+  background: #f4f5f0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.branch-link:focus-visible {
+  outline: 3px solid var(--boom-blue);
+  outline-offset: 5px;
+}
+
+.branch-link:active { transform: scale(0.985); }
+
+.branch-marker {
+  flex: 0 0 auto;
+  width: 4.4444cqw;
+  height: auto;
+}
+
+.branch-name {
+  flex: 1;
+  font: 400 4cqw / 1.2 'Boom Anton', sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.branch-action {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5556cqw;
+  font: italic 400 2.2222cqw / 1 'Boom Helvetica', Helvetica, sans-serif;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.branch-action svg {
+  display: block;
+  width: 4.4444cqw;
+  height: auto;
+}
+
+.branch-footer {
+  position: absolute;
+  top: 85.125%;
+  width: 100%;
+}
+
+.branch-coming-soon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 50.5556%;
+  height: 4.8889cqw;
+  margin: 0 auto;
+  padding-inline: 3cqw;
+  border: max(1px, 0.2222cqw) solid currentColor;
+  border-radius: 999px;
+  background: var(--boom-orange);
+  font: 700 2.1111cqw / 1 'Boom Montserrat', sans-serif;
+  text-transform: uppercase;
+}
+
+.branch-brands {
+  display: grid;
+  grid-template-columns: repeat(3, 10.5556cqw) 13.3333cqw;
+  align-items: center;
+  gap: 2.2963cqw;
+  width: max-content;
+  margin: 3.1111cqw 0 0 23.3333%;
+}
+
+.branch-brands img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 601px) and (max-aspect-ratio: 1 / 1) {
+  .branch-link:nth-child(2) .branch-marker { margin-right: 1.1111cqw; }
+  .branch-link:last-child { justify-content: center; }
+  .branch-link:last-child .branch-name { flex: 0; }
+}
+
+@media (max-width: 600px) {
+  .branch-nav {
+    left: 50%;
+    width: 84%;
+    gap: 3.5556cqw;
+  }
+
+  .branch-link {
+    gap: 1.5cqw;
+    height: max(52px, 12.4cqw);
+    padding-inline: 2.4cqw;
+  }
+
+  .branch-marker { width: max(25px, 6.3cqw); }
+  .branch-name { font-size: max(16px, 4.9cqw); }
+  .branch-action { font-size: max(12px, 3.25cqw); }
+  .branch-action svg { width: max(24px, 6.5cqw); }
+
+  .branch-footer {
+    top: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .branch-coming-soon {
+    width: 76%;
+    max-width: 455px;
+    height: max(26px, 5cqw);
+    padding-inline: 4cqw;
+    font-size: max(10px, 2.4cqw);
+  }
+
+  .branch-brands {
+    grid-template-columns: repeat(3, 12cqw) 16cqw;
+    gap: 3.3333cqw;
+    margin: 4cqw auto 0;
+  }
+}
+
+@media (min-width: 560px) and (min-aspect-ratio: 1 / 1) {
+  .branch-poster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1440px;
+    aspect-ratio: auto;
+    padding: 24px;
+  }
+
+  .branch-header { position: static; width: 500px; }
+  .branch-welcome { font-size: 32px; }
+  .branch-wordmark { margin-top: -2px; }
+  .branch-wordmark img { width: 350px; transform: none; }
+  .branch-wordmark::before,
+  .branch-wordmark::after { width: 46px; height: 2px; }
+  .branch-wordmark::before { left: 28px; }
+  .branch-wordmark::after { right: 28px; }
+
+  .branch-question {
+    position: static;
+    margin: 0 0 20px;
+    font-size: 25px;
+  }
+
+  .branch-nav {
+    position: static;
+    width: 420px;
+    gap: 14px;
+    margin-bottom: 24px;
+    transform: none;
+  }
+
+  .branch-link { height: 58px; gap: 12px; padding-inline: 16px; }
+  .branch-marker { width: 28px; }
+  .branch-name { font-size: 27px; }
+  .branch-action { gap: 4px; font-size: 17px; }
+  .branch-action svg { width: 30px; }
+
+  .branch-footer { position: static; }
+  .branch-coming-soon { width: 330px; height: 31px; padding-inline: 20px; border-width: 1.5px; font-size: 13.5px; }
+  .branch-brands { grid-template-columns: repeat(3, 66px) 84px; gap: 16px; margin: 16px auto 0; }
+
+  .branch-sushi { top: 20px; left: -150px; width: 270px; }
+  .branch-salad { top: auto; bottom: -40px; left: -130px; width: 350px; }
+  .branch-wrap { top: 28%; right: -100px; left: auto; width: 300px; }
+}

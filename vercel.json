@@ -1,6 +1,5 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/microcentro", "permanent": true },
     { "source": "/sushi", "destination": "/palermo", "permanent": true },
     { "source": "/sushi/", "destination": "/palermo", "permanent": true }
   ],
