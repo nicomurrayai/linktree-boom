@@ -19,6 +19,7 @@ const LOCATION_HREFS: Record<string, Record<string, string>> = {
   '/caballito': {
     sushiboom: 'https://www.lacartaa.com/sushiboom-caballito',
     greenboom: 'https://www.lacartaa.com/greenboom-caballito',
+    wrapsboom: 'https://www.lacartaa.com/wraps-boom-caballito',
   },
 }
 
