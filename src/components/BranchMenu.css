@@ -1,4 +1,4 @@
-.branch-poster--menus .branch-welcome { transform: translateX(0.6667cqw); }
+.branch-poster--menus .branch-welcome { transform: translateX(calc(0.6667 * var(--boom-unit))); }
 .branch-poster--menus .branch-wordmark img { transform: none; }
 .menu-heading {
   position: absolute;
@@ -11,12 +11,12 @@
 }
 .menu-heading h2 {
   margin: 0;
-  font: 400 5.7778cqw / 1.15 'Boom Anton', sans-serif;
+  font: 400 calc(5.7778 * var(--boom-unit)) / 1.15 'Boom Anton', sans-serif;
   text-transform: uppercase;
 }
 .menu-heading p {
   margin: 0;
-  font: 400 4.8889cqw / 1.2 'Boom Anton', sans-serif;
+  font: 400 calc(4.8889 * var(--boom-unit)) / 1.2 'Boom Anton', sans-serif;
   text-wrap: balance;
 }
 .menu-nav {
@@ -26,17 +26,17 @@
   width: 58.6667%;
   transform: translateX(-50%);
 }
-.menu-list { display: grid; gap: 3.3333cqw; margin: 0; padding: 0; list-style: none; }
+.menu-list { display: grid; gap: calc(3.3333 * var(--boom-unit)); margin: 0; padding: 0; list-style: none; }
 .menu-item { min-width: 0; }
-.menu-item:nth-child(3) { margin-top: -0.5556cqw; }
+.menu-item:nth-child(3) { margin-top: calc(-0.5556 * var(--boom-unit)); }
 .menu-link {
   display: grid;
-  grid-template-columns: 10cqw 20cqw minmax(0, 1fr);
+  grid-template-columns: calc(10 * var(--boom-unit)) calc(20 * var(--boom-unit)) minmax(0, 1fr);
   align-items: center;
-  gap: 2.1111cqw;
+  gap: calc(2.1111 * var(--boom-unit));
   min-height: 44px;
-  height: 11.3333cqw;
-  padding-inline: 4.2222cqw 2.2222cqw;
+  height: calc(11.3333 * var(--boom-unit));
+  padding-inline: calc(4.2222 * var(--boom-unit)) calc(2.2222 * var(--boom-unit));
   border-radius: 999px;
   color: var(--boom-blue);
   background: #f4f5f0;
@@ -46,33 +46,33 @@
 .menu-link:focus-visible { outline: 3px solid var(--boom-blue); outline-offset: 5px; }
 .menu-link:active { transform: scale(0.985); }
 .menu-logo { display: block; width: 100%; height: auto; }
-.menu-name { font: 400 8.6667cqw / 1 'Boom Anton', sans-serif; white-space: nowrap; }
+.menu-name { font: 400 calc(8.6667 * var(--boom-unit)) / 1 'Boom Anton', sans-serif; white-space: nowrap; }
 .menu-action {
   display: flex;
   align-items: center;
-  gap: 0.5556cqw;
-  font: italic 400 2.6667cqw / 1 'Boom Helvetica', Helvetica, sans-serif;
+  gap: calc(0.5556 * var(--boom-unit));
+  font: italic 400 calc(2.6667 * var(--boom-unit)) / 1 'Boom Helvetica', Helvetica, sans-serif;
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.menu-action svg { flex-shrink: 0; width: 5.1111cqw; height: auto; }
+.menu-action svg { flex-shrink: 0; width: calc(5.1111 * var(--boom-unit)); height: auto; }
 .branch-poster--menus .branch-footer { top: 89.625%; }
 .branch-poster--menus .branch-brands { margin: 0 auto; }
 @media (max-aspect-ratio: 1 / 1) {
-  .branch-poster--menus .branch-illustrations img { transform: translateX(0.6667cqw); }
+  .branch-poster--menus .branch-illustrations img { transform: translateX(calc(0.6667 * var(--boom-unit))); }
   .branch-poster--menus .branch-wordmark::before { left: 14.5556%; }
   .branch-poster--menus .branch-wordmark::after { right: 12.7778%; }
 }
 @media (max-width: 600px) {
-  .menu-heading h2 { font-size: max(20px, 5.7778cqw); }
-  .menu-heading p { font-size: max(13px, 4.8889cqw); }
+  .menu-heading h2 { font-size: max(20px, calc(5.7778 * var(--boom-unit))); }
+  .menu-heading p { font-size: max(13px, calc(4.8889 * var(--boom-unit))); }
   .menu-nav { left: 50%; width: 84%; }
-  .menu-list { gap: 3.3333cqw; }
+  .menu-list { gap: calc(3.3333 * var(--boom-unit)); }
   .menu-item:nth-child(3) { margin-top: 0; }
-  .menu-link { grid-template-columns: 14cqw 25cqw minmax(0, 1fr); gap: 2cqw; height: max(64px, 14cqw); padding-inline: 2.2222cqw; }
-  .menu-name { font-size: max(32px, 11cqw); }
-  .menu-action { justify-self: end; gap: 0.7cqw; font-size: max(13px, 3.6cqw); }
-  .menu-action svg { width: max(28px, 7.7cqw); }
+  .menu-link { grid-template-columns: calc(14 * var(--boom-unit)) calc(25 * var(--boom-unit)) minmax(0, 1fr); gap: calc(2 * var(--boom-unit)); height: max(64px, calc(14 * var(--boom-unit))); padding-inline: calc(2.2222 * var(--boom-unit)); }
+  .menu-name { font-size: max(32px, calc(11 * var(--boom-unit))); }
+  .menu-action { justify-self: end; gap: calc(0.7 * var(--boom-unit)); font-size: max(13px, calc(3.6 * var(--boom-unit))); }
+  .menu-action svg { width: max(28px, calc(7.7 * var(--boom-unit))); }
   .branch-poster--menus .branch-footer { top: auto; bottom: max(20px, env(safe-area-inset-bottom)); }
 }
 @media (min-width: 560px) and (min-aspect-ratio: 1 / 1) {

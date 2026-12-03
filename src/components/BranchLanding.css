@@ -31,18 +31,21 @@ body:has(.branch-landing) {
 .branch-landing {
   --boom-orange: #ff531f;
   --boom-blue: #07194c;
+  min-height: 100vh;
   min-height: 100svh;
-  overflow: clip;
+  overflow: hidden;
   color: var(--boom-blue);
   color-scheme: light;
   background: var(--boom-orange);
 }
 
 .branch-poster {
+  /* Match the 900px poster scale without requiring container units (Safari 16+). */
+  --boom-unit: min(1vw, 9px);
   position: relative;
   isolation: isolate;
-  container-type: inline-size;
   width: min(100%, 900px);
+  min-height: 100vh;
   min-height: 100svh;
   aspect-ratio: 9 / 16;
   margin-inline: auto;
@@ -52,7 +55,7 @@ body:has(.branch-landing) {
   position: absolute;
   z-index: -1;
   inset: 0;
-  overflow: clip;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -91,14 +94,14 @@ body:has(.branch-landing) {
 .branch-welcome {
   margin: 0;
   color: var(--boom-blue);
-  font: 400 6.6667cqw / 1.2 'Boom Anton', sans-serif;
+  font: 400 calc(6.6667 * var(--boom-unit)) / 1.2 'Boom Anton', sans-serif;
   letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .branch-wordmark {
   position: relative;
-  margin-top: -0.4444cqw;
+  margin-top: calc(-0.4444 * var(--boom-unit));
 }
 
 .branch-wordmark img {
@@ -106,7 +109,7 @@ body:has(.branch-landing) {
   width: 66.6667%;
   height: auto;
   margin-inline: auto;
-  transform: translateX(-0.6667cqw);
+  transform: translateX(calc(-0.6667 * var(--boom-unit)));
 }
 
 .branch-wordmark::before,
@@ -114,7 +117,7 @@ body:has(.branch-landing) {
   position: absolute;
   top: 82.3%;
   width: 8.1%;
-  height: max(1px, 0.2222cqw);
+  height: max(1px, calc(0.2222 * var(--boom-unit)));
   content: '';
   background: var(--boom-blue);
 }
@@ -127,7 +130,7 @@ body:has(.branch-landing) {
   top: 31.325%;
   width: 100%;
   margin: 0;
-  font: italic 400 5.2222cqw / 1.04 'Boom Helvetica', Helvetica, sans-serif;
+  font: italic 400 calc(5.2222 * var(--boom-unit)) / 1.04 'Boom Helvetica', Helvetica, sans-serif;
   text-align: center;
   text-transform: uppercase;
 }
@@ -137,7 +140,7 @@ body:has(.branch-landing) {
   top: 40.625%;
   left: 49.4444%;
   display: grid;
-  gap: 3.5556cqw;
+  gap: calc(3.5556 * var(--boom-unit));
   width: 57.7778%;
   transform: translateX(-50%);
 }
@@ -145,11 +148,11 @@ body:has(.branch-landing) {
 .branch-link {
   display: flex;
   align-items: center;
-  gap: 1.7778cqw;
+  gap: calc(1.7778 * var(--boom-unit));
   min-width: 0;
   min-height: 44px;
-  height: 9.1111cqw;
-  padding-inline: 2.2222cqw;
+  height: calc(9.1111 * var(--boom-unit));
+  padding-inline: calc(2.2222 * var(--boom-unit));
   color: var(--boom-blue);
   text-decoration: none;
   border-radius: 999px;
@@ -166,30 +169,31 @@ body:has(.branch-landing) {
 
 .branch-marker {
   flex: 0 0 auto;
-  width: 4.4444cqw;
+  width: calc(4.4444 * var(--boom-unit));
   height: auto;
 }
 
 .branch-name {
   flex: 1;
-  font: 400 4cqw / 1.2 'Boom Anton', sans-serif;
+  min-width: 0;
+  font: 400 calc(4 * var(--boom-unit)) / 1.2 'Boom Anton', sans-serif;
   text-transform: uppercase;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .branch-action {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.5556cqw;
-  font: italic 400 2.2222cqw / 1 'Boom Helvetica', Helvetica, sans-serif;
+  gap: calc(0.5556 * var(--boom-unit));
+  font: italic 400 calc(2.2222 * var(--boom-unit)) / 1 'Boom Helvetica', Helvetica, sans-serif;
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
 
 .branch-action svg {
   display: block;
-  width: 4.4444cqw;
+  width: calc(4.4444 * var(--boom-unit));
   height: auto;
 }
 
@@ -204,23 +208,23 @@ body:has(.branch-landing) {
   align-items: center;
   justify-content: space-between;
   width: 50.5556%;
-  height: 4.8889cqw;
+  height: calc(4.8889 * var(--boom-unit));
   margin: 0 auto;
-  padding-inline: 3cqw;
-  border: max(1px, 0.2222cqw) solid currentColor;
+  padding-inline: calc(3 * var(--boom-unit));
+  border: max(1px, calc(0.2222 * var(--boom-unit))) solid currentColor;
   border-radius: 999px;
   background: var(--boom-orange);
-  font: 700 2.1111cqw / 1 'Boom Montserrat', sans-serif;
+  font: 700 calc(2.1111 * var(--boom-unit)) / 1 'Boom Montserrat', sans-serif;
   text-transform: uppercase;
 }
 
 .branch-brands {
   display: grid;
-  grid-template-columns: repeat(3, 10.5556cqw) 13.3333cqw;
+  grid-template-columns: repeat(3, calc(10.5556 * var(--boom-unit))) calc(13.3333 * var(--boom-unit));
   align-items: center;
-  gap: 2.2963cqw;
+  gap: calc(2.2963 * var(--boom-unit));
   width: max-content;
-  margin: 3.1111cqw 0 0 23.3333%;
+  margin: calc(3.1111 * var(--boom-unit)) 0 0 23.3333%;
 }
 
 .branch-brands img {
@@ -230,7 +234,7 @@ body:has(.branch-landing) {
 }
 
 @media (min-width: 601px) and (max-aspect-ratio: 1 / 1) {
-  .branch-link:nth-child(2) .branch-marker { margin-right: 1.1111cqw; }
+  .branch-link:nth-child(2) .branch-marker { margin-right: calc(1.1111 * var(--boom-unit)); }
   .branch-link:last-child { justify-content: center; }
   .branch-link:last-child .branch-name { flex: 0; }
 }
@@ -239,19 +243,23 @@ body:has(.branch-landing) {
   .branch-nav {
     left: 50%;
     width: 84%;
-    gap: 3.5556cqw;
+    gap: calc(3.5556 * var(--boom-unit));
   }
 
   .branch-link {
-    gap: 1.5cqw;
-    height: max(52px, 12.4cqw);
-    padding-inline: 2.4cqw;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: calc(1.5 * var(--boom-unit));
+    min-height: max(52px, calc(12.4 * var(--boom-unit)));
+    height: auto;
+    padding-block: 8px;
+    padding-inline: calc(2.4 * var(--boom-unit));
   }
 
-  .branch-marker { width: max(25px, 6.3cqw); }
-  .branch-name { font-size: max(16px, 4.9cqw); }
-  .branch-action { font-size: max(12px, 3.25cqw); }
-  .branch-action svg { width: max(24px, 6.5cqw); }
+  .branch-marker { width: max(25px, calc(6.3 * var(--boom-unit))); }
+  .branch-name { font-size: max(16px, calc(4.9 * var(--boom-unit))); }
+  .branch-action { font-size: max(12px, calc(3.25 * var(--boom-unit))); }
+  .branch-action svg { width: max(24px, calc(6.5 * var(--boom-unit))); }
 
   .branch-footer {
     top: auto;
@@ -261,20 +269,25 @@ body:has(.branch-landing) {
   .branch-coming-soon {
     width: 76%;
     max-width: 455px;
-    height: max(26px, 5cqw);
-    padding-inline: 4cqw;
-    font-size: max(10px, 2.4cqw);
+    height: max(26px, calc(5 * var(--boom-unit)));
+    padding-inline: calc(4 * var(--boom-unit));
+    font-size: max(10px, calc(2.4 * var(--boom-unit)));
   }
 
   .branch-brands {
-    grid-template-columns: repeat(3, 12cqw) 16cqw;
-    gap: 3.3333cqw;
-    margin: 4cqw auto 0;
+    grid-template-columns: repeat(3, calc(12 * var(--boom-unit))) calc(16 * var(--boom-unit));
+    gap: calc(3.3333 * var(--boom-unit));
+    margin: calc(4 * var(--boom-unit)) auto 0;
   }
+}
+
+@media (max-width: 360px) {
+  .branch-nav { width: calc(100% - 32px); }
 }
 
 @media (min-width: 560px) and (min-aspect-ratio: 1 / 1) {
   .branch-poster {
+    --boom-unit: 1vw;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -308,7 +321,7 @@ body:has(.branch-landing) {
     transform: none;
   }
 
-  .branch-link { height: 58px; gap: 12px; padding-inline: 16px; }
+  .branch-link { min-height: 58px; height: 58px; gap: 12px; padding-inline: 16px; }
   .branch-marker { width: 28px; }
   .branch-name { font-size: 27px; }
   .branch-action { gap: 4px; font-size: 17px; }
